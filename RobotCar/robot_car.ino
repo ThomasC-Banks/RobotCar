@@ -14,7 +14,7 @@
 #define IN3 9 
 #define IN4 10
 
-//ROBOT
+//  ROBOT
 #define STOP_THRESHOLD 15 //Objet à moins de 15cm = stop
 #define SLOW_THRESHOLD 30 //Ralentissement objet à 30cm
 
@@ -25,16 +25,51 @@
 #define TURN_TIME 400  //Combien de temps le robot tourne 0.4s
 
 //  Fonction pour bouger le robot
-//Pour avancer
-void  moveForward(int, speed) {
-  analogWrite(ENA, speed) //Vitesse moteur coté gauche
-  analogWrite(ENB, speed) //Vitesse moteur coté droit
+
+//  POUR AVANCER
+void  moveForward(int speed) {
+  analogWrite(ENA, speed) //Vitesse moteur côté gauche
+  analogWrite(ENB, speed) //Vitesse moteur côté droit
 
  //Moteur gauche en avant
+ digitalWrite(IN1, HIGH)
+ digitalWrite(IN2, LOW)
+
+ //Moteur droit en avant
+ digitalWrite(IN3, HIGH)
+ digitalWrite(IN4, LOW)
+}
+
+//  POUR RECULER
+void moveBackward(int speed) {
+  analogWrite(ENA, speed);
+  analogWrite(ENB, speed);
+
+  //Moteur gauche pour reculer (inverser IN1 et IN2)
+  digitalWrite(IN1, LOW)
+  digitalWrite(IN2, HIGH)
+
+  //Moteur droit pour reculer (inverser IN3 et IN4)
+  digitalWrite(IN3, LOW)
+  digitalWrite(IN4, HIGH)
+}
+
+// TOURNER A DROITE (Un côté avance l'autre recul, gauche en avant et droit recul)
+void turnRight(int speed)
+  analogWrite(ENA, speed)
+  analogWrite(ENB, speed)
+
+  //Moteur gauche en avant
   digitalWrite(IN1, HIGH)
   digitalWrite(IN2, LOW)
 
- //Moteur droit en avant
-  digitalWrite(IN3, HIGH)
-  digitalWrite(IN4, LOW)
+  //Moteur droit recul
+  digitalWrite(IN3, LOW)
+  digitalWrite(IN4, HIGH)
+
+//  TOUT ARRETER
+void stopMotors() {
+  //Moteur coupé
+  analogWrite(ENA, 0)
+  analogWrite(ENB, 0)
 }
