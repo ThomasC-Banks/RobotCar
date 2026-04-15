@@ -1,3 +1,7 @@
+#include <Servo.h>
+Servo head;
+#define SERVO_PIN A3
+
 //  Capteur ultrason HC-SR04
 #define TRIG_PIN 7 //Broche qui envoie le signal
 #define ECHO_PIN 8 //Broche qui reçois le signal
@@ -88,6 +92,11 @@ void setup() {
   pinMode(IN3, OUTPUT);
   pinMode(IN4, OUTPUT);
 
+
+// Le capteur est centré au démarrage (regarde devant)
+  head.attach(SERVO_PIN);
+  head.write(90);
+
   stopMotors();
 
   Serial.println(" Initialisation WALL-E !");
@@ -130,7 +139,39 @@ void loop() {
     delay(100);
     moveBackward(SLOW_SPEED);
     delay(BACKUP_TIME);
-    turnRight(SLOW_SPEED);
+
+
+// Le servo oriente le capteur pour analyser les deux côtés
+    long leftDistance;
+    long rightDistance;
+
+    head.write(150);
+    delay(300);
+    leftDistance = measureDistance();
+
+    head.write(30);
+    delay(300);
+    rightDistance = measureDistance();
+
+    head.write(90);
+    delay(200);
+
+// Le robot choisit le côté le plus libre
+    if (leftDistance > rightDistance) {
+
+      analogWrite(ENA, SLOW_SPEED);
+      analogWrite(ENB, SLOW_SPEED);
+
+      digitalWrite(IN1, LOW);
+      digitalWrite(IN2, HIGH);
+
+      digitalWrite(IN3, HIGH);
+      digitalWrite(IN4, LOW);
+
+    } else {
+      turnRight(SLOW_SPEED);
+    }
+
     delay(TURN_TIME);
     stopMotors();
     delay(100);
