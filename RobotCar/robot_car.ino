@@ -36,12 +36,12 @@ void  moveForward(int speed) {
   analogWrite(ENB, speed); //Vitesse moteur côté droit
 
  //Moteur gauche en avant
- digitalWrite(IN1, HIGH);
- digitalWrite(IN2, LOW);
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
 
  //Moteur droit en avant
- digitalWrite(IN3, HIGH);
- digitalWrite(IN4, LOW);
+  digitalWrite(IN3, HIGH);
+  digitalWrite(IN4, LOW);
 }
 
 //  POUR RECULER
@@ -175,9 +175,9 @@ void loop() {
     if (leftDistance > rightDistance) {
       Serial.println(">> Tourne a GAUCHE");
       turnLeft(220);
-   } else {
+  } else {
       Serial.println(">> Tourne a DROITE");
-       turnRight(220);
+      turnRight(220);
   }
 
     delay(TURN_TIME);
