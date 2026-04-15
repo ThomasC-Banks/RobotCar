@@ -22,11 +22,11 @@ Servo head;
 #define STOP_THRESHOLD 15 //Objet à moins de 15cm = stop
 #define SLOW_THRESHOLD 30 //Ralentissement objet à 30cm
 
-#define FULL_SPEED 100 //Vitesse max 
-#define SLOW_SPEED 80 //Vitesse réduite
+#define FULL_SPEED 120//Vitesse max 
+#define SLOW_SPEED 100 //Vitesse réduite
 
-#define BACKUP_TIME 80 //Combien de temps le robot recul 0.3s
-#define TURN_TIME 400  //Combien de temps le robot tourne 0.4s
+#define BACKUP_TIME 400 //Combien de temps le robot recul
+#define TURN_TIME 800  //Combien de temps le robot tourne
 
 //  Fonction pour bouger le robot
 
@@ -71,6 +71,20 @@ void turnRight(int speed){
   digitalWrite(IN3, LOW);
   digitalWrite(IN4, HIGH);
   }
+  
+//TOURNER A GAUCHE (Un côté recul l'autre avance, gauche recul et droit en avant)
+void turnLeft(int speed){
+  analogWrite(ENA, speed);
+  analogWrite(ENB, speed);
+
+  //Moteur gauche recul
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, HIGH);
+
+  //Moteur droit en avant
+  digitalWrite(IN3, HIGH);
+  digitalWrite(IN4, LOW);
+}
 
 //  TOUT ARRETER
 void stopMotors() {
@@ -134,12 +148,13 @@ void loop() {
   Serial.println(" cm");
 
   if (distance < STOP_THRESHOLD) {
-    Serial.println("OBSTACLE ! Arret + évitement");
+    Serial.println("OBSTACLE ! Arret + evitement");
     stopMotors();
-    delay(100);
-    moveBackward(SLOW_SPEED);
+    delay(300);
+    moveBackward(FULL_SPEED);
     delay(BACKUP_TIME);
-
+    stopMotors();
+    delay(300);
 
 // Le servo oriente le capteur pour analyser les deux côtés
     long leftDistance;
@@ -158,19 +173,12 @@ void loop() {
 
 // Le robot choisit le côté le plus libre
     if (leftDistance > rightDistance) {
-
-      analogWrite(ENA, SLOW_SPEED);
-      analogWrite(ENB, SLOW_SPEED);
-
-      digitalWrite(IN1, LOW);
-      digitalWrite(IN2, HIGH);
-
-      digitalWrite(IN3, HIGH);
-      digitalWrite(IN4, LOW);
-
-    } else {
-      turnRight(SLOW_SPEED);
-    }
+      Serial.println(">> Tourne a GAUCHE");
+      turnLeft(220);
+   } else {
+      Serial.println(">> Tourne a DROITE");
+       turnRight(220);
+  }
 
     delay(TURN_TIME);
     stopMotors();
@@ -184,5 +192,5 @@ void loop() {
     moveForward(FULL_SPEED);
   }
 
-  delay(50);
-}
+  delay(70);
+} 
