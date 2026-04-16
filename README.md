@@ -94,11 +94,9 @@ Le capteur ultrasonique **HC-SR04** mesure en continu la distance aux obstacles.
 
 ## 🔌 Schéma de câblage
 
-<div>
-
-<img src="https://i.imgur.com/tUCYRUk.gif" width="400">
-
-</div>
+|                        Schéma théorique                        |                               Rendu en direct                               |
+| :------------------------------------------------------------: | :-------------------------------------------------------------------------: |
+| <img src="Assets/Schema-Cablage.png" width="400" alt="Schéma"> | <img src="https://i.imgur.com/tUCYRUk.gif" width="441" alt="Démo du robot"> |
 
 ### Moteurs → L298N
 
