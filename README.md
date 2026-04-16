@@ -4,7 +4,7 @@
 
 <br/>
 
-# 🤖 Robot Car — Évitement d'obstacles autonome
+# Wall-E • Évitement d'obstacles autonome
 
 **TIC-RBT1 · Projet 1 · ETNA**
 
