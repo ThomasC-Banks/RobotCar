@@ -1,5 +1,6 @@
 # Groupe de brouar_l 1075084
 
+<img src="https://i.imgur.com/tUCYRUk.gif" width="400" alt="Démo de mon projet">
 ## Getting started
 
 To make it easy for you to get started with GitLab, here's a list of recommended next steps.
