@@ -259,9 +259,11 @@ git clone https://rendu-git.etna-alternance.net/module-10145/activity-54475/grou
 
 ## ⚡ Difficultés rencontrées
 
-- **Sens de rotation des moteurs** : deux moteurs de chaque côté devaient tourner en sens opposé pour avancer en ligne droite. Résolution par inversion physique des fils sur les sorties OUT du L298N.
-- **Faux positifs du HC-SR04** : détection du sol en virage. Résolution en surélevant légèrement le capteur et en ajoutant un filtre logiciel (moyenne glissante sur 3 mesures).
-- **Durées de manœuvre** : les délais de recul/rotation étaient dépendants de la vitesse PWM choisie et ont dû être recalibrés après chaque ajustement de `FULL_SPEED`.
+- **Batterie** : Lorsque l'ont mettez les piles, le coté + ne s'enfoncer pas correctement, ce qui crée un sans contact.
+
+- **Probleme de vitesse** : Lorsque la voiture vas trop vite, elle tourne correctement, mais a une vitesse adapté elle tourné mal, nous avons donc séparer les fonctions de chaque vitesse.
+
+- **Le kit** : Kit de base pas adapté, et incomplet, nous devions avoir une rasberry pi au lieu d'une arduino.
 
 ---
 
