@@ -17,15 +17,6 @@
 
 ---
 
-## 👥 Équipe
-
-| Login      | Rôle                   |
-| ---------- | ---------------------- |
-| `corde_t`  | Câblage & assemblage   |
-| `judea_d`  | Programmation Arduino  |
-| `kingki_n` | Tests & réglages       |
-| `brouar_l` | Documentation & schéma |
-
 > **Module** : TIC-RBT1 — **Date de rendu** : 19 Avril 2026  
 > **Co-Labs ETNA** · Groupe de 4
 
