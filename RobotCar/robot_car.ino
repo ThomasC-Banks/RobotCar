@@ -1,3 +1,8 @@
+//////// -- TIC-RBT1 -- ////////
+// | corde_t | judea_d | kingki_n | brouar_l | //
+// rendu : 19 Apr 2026 //
+// Wall - E avance, recule, detecte les objets proches de lui, et drifts 
+
 #include <Servo.h>
 Servo head;
 #define SERVO_PIN A3
