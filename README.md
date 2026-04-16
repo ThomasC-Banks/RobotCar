@@ -252,8 +252,8 @@ git clone https://rendu-git.etna-alternance.net/module-10145/activity-54475/grou
 
 ## ✨ Bonus implémentés
 
-- [ ] **Servo panoramique** — HC-SR04 sur servomoteur SG90, scan gauche/droite avant chaque manœuvre
-- [ ] **Ralenti progressif** — vitesse PWM calculée linéairement en fonction de la distance
+- [x] **Servo panoramique** — HC-SR04 sur servomoteur SG90, scan gauche/droite avant chaque manœuvre
+- [x] **Ralenti progressif** — vitesse PWM calculée linéairement en fonction de la distance
 
 ---
 
