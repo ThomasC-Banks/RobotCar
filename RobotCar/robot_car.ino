@@ -12,15 +12,15 @@ Servo head;
 #define ENA 3 //Vitesse du côté gauche
 #define IN1 5
 #define IN2 6
-  
+
 //coté droit
 #define ENB 11 //Vitesse du côté droit
 #define IN3 9 
 #define IN4 10
 
 //  ROBOT
-#define STOP_THRESHOLD 15 //Objet à moins de 15cm = stop
-#define SLOW_THRESHOLD 30 //Ralentissement objet à 30cm
+#define STOP_THRESHOLD 20 //Objet à moins de 20cm = stop
+#define SLOW_THRESHOLD 50 //Ralentissement progressif par rapport à la distance
 
 #define FULL_SPEED 120//Vitesse max 
 #define SLOW_SPEED 100 //Vitesse réduite
@@ -36,118 +36,118 @@ void  moveForward(int speed) {
   analogWrite(ENB, speed); //Vitesse moteur côté droit
 
  //Moteur gauche en avant
-  digitalWrite(IN1, HIGH);
-  digitalWrite(IN2, LOW);
+    digitalWrite(IN1, HIGH);
+    digitalWrite(IN2, LOW);
 
  //Moteur droit en avant
-  digitalWrite(IN3, HIGH);
-  digitalWrite(IN4, LOW);
+    digitalWrite(IN3, HIGH);
+    digitalWrite(IN4, LOW);
 }
 
 //  POUR RECULER
 void moveBackward(int speed) {
-  analogWrite(ENA, speed);
-  analogWrite(ENB, speed);
+    analogWrite(ENA, speed);
+    analogWrite(ENB, speed);
 
   //Moteur gauche pour reculer (inverser IN1 et IN2)
-  digitalWrite(IN1, LOW);
-  digitalWrite(IN2, HIGH);
+    digitalWrite(IN1, LOW);
+    digitalWrite(IN2, HIGH);
 
   //Moteur droit pour reculer (inverser IN3 et IN4)
-  digitalWrite(IN3, LOW);
-  digitalWrite(IN4, HIGH);
+    digitalWrite(IN3, LOW);
+    digitalWrite(IN4, HIGH);
 }
 
 // TOURNER A DROITE (Un côté avance l'autre recul, gauche en avant et droit recul)
 void turnRight(int speed){
-  analogWrite(ENA, speed);
-  analogWrite(ENB, speed);
+    analogWrite(ENA, speed);
+    analogWrite(ENB, speed);
 
   //Moteur gauche en avant
-  digitalWrite(IN1, HIGH);
-  digitalWrite(IN2, LOW);
+    digitalWrite(IN1, HIGH);
+    digitalWrite(IN2, LOW);
 
   //Moteur droit recul
-  digitalWrite(IN3, LOW);
-  digitalWrite(IN4, HIGH);
-  }
-  
+    digitalWrite(IN3, LOW);
+    digitalWrite(IN4, HIGH);
+    }
+
 //TOURNER A GAUCHE (Un côté recul l'autre avance, gauche recul et droit en avant)
 void turnLeft(int speed){
-  analogWrite(ENA, speed);
-  analogWrite(ENB, speed);
+    analogWrite(ENA, speed);
+    analogWrite(ENB, speed);
 
   //Moteur gauche recul
-  digitalWrite(IN1, LOW);
-  digitalWrite(IN2, HIGH);
+    digitalWrite(IN1, LOW);
+    digitalWrite(IN2, HIGH);
 
   //Moteur droit en avant
-  digitalWrite(IN3, HIGH);
-  digitalWrite(IN4, LOW);
+    digitalWrite(IN3, HIGH);
+    digitalWrite(IN4, LOW);
 }
 
 //  TOUT ARRETER
 void stopMotors() {
   //Moteur coupé
-  analogWrite(ENA, 0);
-  analogWrite(ENB, 0);
+    analogWrite(ENA, 0);
+    analogWrite(ENB, 0);
 }
 
 void setup() {
-  Serial.begin(9600);
+    Serial.begin(9600);
 
-  pinMode(TRIG_PIN, OUTPUT);
-  pinMode(ECHO_PIN, INPUT);
+    pinMode(TRIG_PIN, OUTPUT);
+    pinMode(ECHO_PIN, INPUT);
 
-  pinMode(ENA, OUTPUT);
-  pinMode(ENB, OUTPUT);
-  pinMode(IN1, OUTPUT);
-  pinMode(IN2, OUTPUT);
-  pinMode(IN3, OUTPUT);
-  pinMode(IN4, OUTPUT);
+    pinMode(ENA, OUTPUT);
+    pinMode(ENB, OUTPUT);
+    pinMode(IN1, OUTPUT);
+    pinMode(IN2, OUTPUT);
+    pinMode(IN3, OUTPUT);
+    pinMode(IN4, OUTPUT);
 
 
 // Le capteur est centré au démarrage (regarde devant)
-  head.attach(SERVO_PIN);
-  head.write(90);
+    head.attach(SERVO_PIN);
+    head.write(90);
 
-  stopMotors();
+    stopMotors();
 
-  Serial.println(" Initialisation WALL-E !");
-  Serial.println("Demarrage...");
+    Serial.println(" Initialisation WALL-E !");
+    Serial.println("Demarrage...");
 
-  delay(2000);
+    delay(2000);
 
-  Serial.println("C'est parti !");
+    Serial.println("C'est parti !");
 }
 
 // MESURER LA DISTANCE
 long measureDistance() {
-  digitalWrite(TRIG_PIN, LOW);
-  delayMicroseconds(2);
-  digitalWrite(TRIG_PIN, HIGH);
-  delayMicroseconds(10);
-  digitalWrite(TRIG_PIN, LOW);
+    digitalWrite(TRIG_PIN, LOW);
+    delayMicroseconds(2);
+    digitalWrite(TRIG_PIN, HIGH);
+    delayMicroseconds(10);
+    digitalWrite(TRIG_PIN, LOW);
 
-  long duree = pulseIn(ECHO_PIN, HIGH, 30000);
+    long duree = pulseIn(ECHO_PIN, HIGH, 30000);
 
-  if (duree == 0) {
+    if (duree == 0) {
     return 999;
-  }
+    }
 
   long distance = duree * 0.034 / 2;
-  return distance;
+    return distance;
 }
 
 // BOUCLE PRINCIPALE
 void loop() {
-  long distance = measureDistance();
+    long distance = measureDistance();
 
-  Serial.print("Distance : ");
-  Serial.print(distance);
-  Serial.println(" cm");
+    Serial.print("Distance : ");
+    Serial.print(distance);
+    Serial.println(" cm");
 
-  if (distance < STOP_THRESHOLD) {
+    if (distance < STOP_THRESHOLD) {
     Serial.println("OBSTACLE ! Arret + evitement");
     stopMotors();
     delay(300);
@@ -173,24 +173,31 @@ void loop() {
 
 // Le robot choisit le côté le plus libre
     if (leftDistance > rightDistance) {
-      Serial.println(">> Tourne a GAUCHE");
-      turnLeft(220);
-  } else {
-      Serial.println(">> Tourne a DROITE");
-      turnRight(220);
-  }
+        Serial.println(">> Tourne a GAUCHE");
+        turnLeft(220);
+    } else {
+        Serial.println(">> Tourne a DROITE");
+        turnRight(220);
+    }
 
     delay(TURN_TIME);
     stopMotors();
     delay(100);
-  }
-  else if (distance < SLOW_THRESHOLD) {
-    Serial.println("Ralentissement !!");
-    moveForward(SLOW_SPEED);
-  }
-  else {
-    moveForward(FULL_SPEED);
-  }
+    }
+    else if (distance < SLOW_THRESHOLD) {
+    //Utilisation de map pour le calcul progressif de la vitesse
+    int vitesse = map(distance, STOP_THRESHOLD, SLOW_THRESHOLD, SLOW_SPEED, FULL_SPEED);
+     // distance = 20 cm → vitesse = SLOW_SPEED
+    // distance = 50 cm → vitesse = FULL_SPEED
 
-  delay(70);
+    Serial.print("Ralentissement progressif, vitesse: ");
+    Serial.println(vitesse);
+
+    moveForward(vitesse);
+    }   
+    else {
+    moveForward(FULL_SPEED);
+    }
+
+delay(70);
 } 
