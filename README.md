@@ -55,7 +55,7 @@ Le capteur ultrasonique **HC-SR04** mesure en continu la distance aux obstacles.
 
 | Composant                          | Quantité  | Rôle                                       |
 | ---------------------------------- | --------- | ------------------------------------------ |
-| Arduino Uno                        | 1         | Microcontrôleur — cerveau du système       |
+| Arduino Uno                        | 1         | Microcontrôleur - cerveau du système       |
 | Driver moteur L298N                | 1         | Contrôle vitesse & direction des moteurs   |
 | Capteur ultrason HC-SR04           | 1         | Détection d'obstacles (mesure de distance) |
 | Moteurs DC avec réducteur          | 4         | Propulsion du châssis                      |
@@ -114,7 +114,7 @@ Le capteur ultrasonique **HC-SR04** mesure en continu la distance aux obstacles.
 | -------------- | --------------------------------------------------- |
 | +12V           | Fil positif porte-batteries (18650 en série ≈ 7,4V) |
 | GND            | Fil négatif porte-batteries                         |
-| +5V _(sortie)_ | Optionnel — peut alimenter l'Arduino via VIN        |
+| +5V _(sortie)_ | Optionnel peut alimenter l'Arduino via VIN        |
 
 ### HC-SR04 → Arduino Uno
 
@@ -134,10 +134,10 @@ robot_car.ino
 ├── Définition des broches (pins)
 ├── Constantes de comportement
 ├── setup()
-│   ├── pinMode() — configuration des entrées/sorties
-│   └── Serial.begin() — moniteur série (debug)
+│   ├── pinMode() configuration des entrées/sorties
+│   └── Serial.begin() moniteur série (debug)
 ├── loop()
-│   ├── measureDistance() — lecture HC-SR04
+│   ├── measureDistance() lecture HC-SR04
 │   └── Logique de décision (if/else)
 ├── moveForward(speed)
 ├── moveBackward(speed)
